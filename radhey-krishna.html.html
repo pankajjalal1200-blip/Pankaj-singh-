@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Radhey Krishna — Sweets & Fast Food</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Hind:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --saffron:   #E8731A;
+    --gold:      #F5C842;
+    --deep:      #1A0A00;
+    --cream:     #FFF8EE;
+    --maroon:    #7B1C1C;
+    --green:     #2A6B3C;
+    --text:      #2C1600;
+    --muted:     #7A5C3A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Hind', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 64px;
+    background: rgba(26,10,0,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--saffron);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .nav-logo span { color: var(--saffron); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: #e8d5b0; text-decoration: none;
+    font-size: 0.88rem; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-order {
+    background: var(--saffron); color: #fff;
+    border: none; border-radius: 6px;
+    padding: 9px 20px; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+  .nav-order:hover { background: #c45e10; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: flex; align-items: center;
+    padding: 80px 6vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 50%, rgba(232,115,26,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,200,66,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  /* Decorative mandala ring */
+  .mandala {
+    position: absolute; right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(245,200,66,0.12);
+    box-shadow:
+      0 0 0 40px rgba(245,200,66,0.04),
+      0 0 0 80px rgba(245,200,66,0.03),
+      0 0 0 130px rgba(245,200,66,0.02);
+    animation: spin 40s linear infinite;
+  }
+  @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+  .hero-content { position: relative; z-index: 1; max-width: 560px; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(245,200,66,0.35);
+    padding: 5px 14px; border-radius: 4px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 900; color: #fff;
+    line-height: 1.08; letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(245,200,66,0.5);
+  }
+  .hero p {
+    font-size: 1.05rem; color: #c8a87a;
+    line-height: 1.7; max-width: 420px;
+    margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--saffron); color: #fff;
+    border: none; border-radius: 8px;
+    padding: 14px 30px; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.03em;
+    box-shadow: 0 4px 24px rgba(232,115,26,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(232,115,26,0.5); }
+  .btn-ghost {
+    background: transparent; color: var(--gold);
+    border: 1.5px solid rgba(245,200,66,0.4);
+    border-radius: 8px; padding: 13px 28px;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: #fff; }
+
+  .hero-stats {
+    display: flex; gap: 36px; margin-top: 52px;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: #8a6a42; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 6vw; }
+  .section-eyebrow {
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--saffron);
+    display: block; margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 900; color: var(--deep);
+    margin-bottom: 10px; line-height: 1.15;
+  }
+  .section-sub {
+    color: var(--muted); font-size: 0.96rem; line-height: 1.6;
+    max-width: 480px; margin-bottom: 48px;
+  }
+
+  /* ── SWEETS ── */
+  #sweets { background: var(--cream); }
+  .menu-tabs {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .tab {
+    padding: 8px 20px; border-radius: 50px;
+    border: 1.5px solid #d4b896;
+    background: transparent; font-size: 0.85rem; font-weight: 600;
+    color: var(--muted); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab.active, .tab:hover {
+    background: var(--saffron); border-color: var(--saffron);
+    color: #fff;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 10px 36px rgba(0,0,0,0.13); }
+  .card-img {
+    width: 100%; height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.8rem;
+    position: relative;
+  }
+  .card-img.sweet-bg  { background: linear-gradient(135deg, #fff3dc, #ffe0b2); }
+  .card-img.fast-bg   { background: linear-gradient(135deg, #fdecea, #ffe0cc); }
+  .veg-dot {
+    position: absolute; top: 10px; right: 10px;
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .veg-dot::after {
+    content: ''; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--green);
+  }
+  .card-body { padding: 16px 18px 20px; }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700; color: var(--deep);
+    margin-bottom: 5px;
+  }
+  .card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price {
+    font-weight: 700; font-size: 1.05rem; color: var(--saffron);
+  }
+  .add-btn {
+    background: var(--saffron); color: #fff;
+    border: none; border-radius: 6px;
+    padding: 6px 16px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .add-btn:hover { background: #c45e10; }
+
+  /* hidden class for tab filtering */
+  .card.hidden { display: none; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--deep);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .about-visual {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9rem; line-height: 1;
+    position: relative;
+  }
+  .about-visual::after {
+    content: '';
+    position: absolute; inset: -20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(245,200,66,0.2);
+    animation: spin 30s linear infinite reverse;
+  }
+  .about-text .section-title { color: #fff; }
+  .about-text .section-sub { color: #a07e56; max-width: 100%; }
+  .about-text p { color: #c8a87a; line-height: 1.8; font-size: 0.96rem; margin-bottom: 20px; }
+  .values {
+    display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px;
+  }
+  .value-chip {
+    background: rgba(232,115,26,0.15);
+    border: 1px solid rgba(232,115,26,0.3);
+    border-radius: 8px; padding: 10px 18px;
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--gold);
+  }
+
+  /* ── FAST FOOD ── */
+  #fastfood { background: #fff8f0; }
+  .ff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+  }
+  .ff-card {
+    display: flex; align-items: center; gap: 18px;
+    background: #fff; border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .ff-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.11); }
+  .ff-emoji { font-size: 2.8rem; flex-shrink: 0; }
+  .ff-info { flex: 1; }
+  .ff-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--deep);
+    margin-bottom: 3px;
+  }
+  .ff-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+  .ff-price { font-weight: 700; color: var(--saffron); font-size: 1rem; margin-top: 6px; }
+
+  /* ── SPECIALS BANNER ── */
+  .specials {
+    background: linear-gradient(135deg, var(--maroon), #3d0f0f);
+    padding: 60px 6vw;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .specials::before {
+    content: '🪔';
+    position: absolute; font-size: 8rem;
+    opacity: 0.06; top: -20px; left: -30px;
+  }
+  .specials::after {
+    content: '🪔';
+    position: absolute; font-size: 8rem;
+    opacity: 0.06; bottom: -20px; right: -30px;
+  }
+  .specials h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .specials p { color: #c8a87a; font-size: 1rem; max-width: 500px; margin: 0 auto 28px; line-height: 1.7; }
+  .special-items {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 32px;
+  }
+  .special-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 50px; padding: 8px 20px;
+    color: var(--gold); font-size: 0.86rem; font-weight: 600;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--deep); margin-bottom: 20px;
+  }
+  .info-row {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .info-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .info-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--saffron); }
+  .info-val { font-size: 0.95rem; color: var(--text); margin-top: 2px; line-height: 1.5; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%; padding: 13px 16px;
+    border: 1.5px solid #d4b896;
+    border-radius: 8px; font-family: 'Hind', sans-serif;
+    font-size: 0.92rem; background: #fff; color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--saffron); }
+  .contact-form textarea { height: 110px; resize: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 36px 6vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    border-top: 2px solid var(--saffron);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 900; color: var(--gold);
+  }
+  .footer-logo span { color: var(--saffron); }
+  footer p { color: #6a4e30; font-size: 0.82rem; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(245,200,66,0.25);
+    background: transparent; color: var(--gold);
+    font-size: 0.9rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .social-btn:hover { background: rgba(245,200,66,0.1); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--deep); color: var(--gold);
+    border: 1px solid var(--saffron); border-radius: 50px;
+    padding: 12px 28px; font-size: 0.9rem; font-weight: 600;
+    z-index: 999; transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0; pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    #about, .contact-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🪷 Radhey <span>Krishna</span></div>
+  <ul class="nav-links">
+    <li><a href="#sweets">Sweets</a></li>
+    <li><a href="#fastfood">Fast Food</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-order" onclick="showToast('Order feature coming soon!')">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="mandala"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">🪷 Since 1998 · Pure Vegetarian</span>
+    <h1>Taste of<br/><em>Devotion</em> &<br/>Tradition</h1>
+    <p>Authentic Indian sweets handcrafted with pure desi ghee, paired with fresh fast food — all made with love and offered to Radhey Krishna.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('sweets').scrollIntoView({behavior:'smooth'})">See Our Menu</button>
+      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Find Us</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Sweet Varieties</span>
+      </div>
+      <div>
+        <span class="stat-num">25+</span>
+        <span class="stat-label">Years of Love</span>
+      </div>
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Pure Veg</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWEETS -->
+<section id="sweets">
+  <span class="section-eyebrow">Mithai Corner</span>
+  <h2 class="section-title">Our Signature Sweets</h2>
+  <p class="section-sub">Made fresh every morning with pure desi ghee and natural ingredients — no preservatives, ever.</p>
+
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterCards('all', this)">All Sweets</button>
+    <button class="tab" onclick="filterCards('ghee', this)">Ghee Based</button>
+    <button class="tab" onclick="filterCards('milk', this)">Milk Based</button>
+    <button class="tab" onclick="filterCards('dry', this)">Dry Fruits</button>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card" data-cat="ghee">
+      <div class="card-img sweet-bg">🍬<div class="veg-dot"></div></div>
+      <div class="card-body">
+        <div class="card-name">Motichoor Ladoo</div>
+        <div class="card-desc">Tiny golden boondi spheres in pure ghee, flavoured with cardamom & saffron.</div>
+        <div class="card-footer">
+          <span class="price">₹ 40 / piece</span>
+          <button class="add-btn" onclick="showToast('Motichoor Ladoo added! 🎉')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="milk">
+      <div class="card-img sweet-bg">🍮<div class="veg-dot"></div></div>
+      <div class="card-body">
+        <div class="card-name">Kaju Katli</div>
+        <div class="card-desc">Smooth cashew fudge with silver vark — the classic festive favourite.</div>
+        <div class="card-footer">
+          <span class="price">₹ 60 / piece</span>
+          <button class="add-btn" onclick="showToast('Kaju Katli added! 🎉')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="milk">
+      <div class="card-img sweet-bg">🍦<div class="veg-dot"></div></div>
+      <div class="card-body">
+        <div class="card-name">Rasgulla</div>
+        <div class="card-desc">Pillowy chenna balls soaked in light sugar syrup — soft, spongy, divine.</div>
+        <div class="card-footer">
+          <span class="price">₹ 25 / piece</span>
+          <button class="add-btn" onclick="showToast('Rasgulla added! 🎉')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="ghee">
+      <div class="card-img sweet-bg">🟤<div class="veg-dot"></div></div>
+      <div class="card-body">
+        <div class="card-name">Besan Halwa</div>
+        <div class="card-desc">Roasted gram flour slow-cooked in ghee with almonds and cardamom.</div>
+        <div class="card-footer">
+          <span class="price">₹ 80 / 250g</span>
+          <button class="add-btn" onclick="showToast('Besan Halwa added! 🎉')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="dry">
+      <div class="card-img sweet-bg">🧆<div class="veg-dot"></div></div>
+      <div class="card-body">
+        <div class="card-name">Kaju Roll</div>
+        <div class="card-desc">Cashew paste rolled with gulkand and pistachio — rich & aromatic.</div>
+        <div class="card-footer">
+          <span class="price">₹ 70 / piece</span>
+          <button class="add-btn" onclick="showToast('Kaju Roll added! 🎉')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="milk">
+      <div class="card-img sweet-bg">🫙<div class="veg-dot"></div></div>
+      <div class="card-body">
+        <div class="card-name">Kalakand</div>
+        <div class="card-desc">Grainy milk cake with a melt-in-mouth texture — garnished with pistachios.</div>
+        <div class="card-footer">
+          <span class="price">₹ 90 / 250g</span>
+          <button class="add-btn" onclick="showToast('Kalakand added! 🎉')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="ghee">
+      <div class="card-img sweet-bg">🍩<div class="veg-dot"></div></div>
+      <div class="card-body">
+        <div class="card-name">Gulab Jamun</div>
+        <div class="card-desc">Soft khoya balls fried golden, dipped in rose-cardamom syrup.</div>
+        <div class="card-footer">
+          <span class="price">₹ 30 / piece</span>
+          <button class="add-btn" onclick="showToast('Gulab Jamun added! 🎉')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="dry">
+      <div class="card-img sweet-bg">🍫<div class="veg-dot"></div></div>
+      <div class="card-body">
+        <div class="card-name">Anjeer Barfi</div>
+        <div class="card-desc">Fig & mixed dry fruit barfi — nutritious, naturally sweet, no added sugar.</div>
+        <div class="card-footer">
+          <span class="price">₹ 110 / 250g</span>
+          <button class="add-btn" onclick="showToast('Anjeer Barfi added! 🎉')">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS BANNER -->
+<div class="specials">
+  <h2>Festival & Bulk Orders 🪔</h2>
+  <p>Planning a puja, wedding, or corporate event? We craft custom sweet boxes and bulk mithai orders with your branding.</p>
+  <div class="special-items">
+    <span class="special-pill">🎊 Wedding Boxes</span>
+    <span class="special-pill">🪔 Diwali Hampers</span>
+    <span class="special-pill">🎁 Corporate Gifts</span>
+    <span class="special-pill">🛕 Prasad Orders</span>
+  </div>
+  <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+</div>
+
+<!-- FAST FOOD -->
+<section id="fastfood">
+  <span class="section-eyebrow">Fast Food Corner</span>
+  <h2 class="section-title">Street-Style Bites</h2>
+  <p class="section-sub">Hot, fresh & made to order — all 100% vegetarian. Perfect for a quick snack or a full meal.</p>
+
+  <div class="ff-grid">
+    <div class="ff-card" onclick="showToast('Samosa added! 🎉')">
+      <div class="ff-emoji">🥟</div>
+      <div class="ff-info">
+        <div class="ff-name">Aloo Samosa</div>
+        <div class="ff-desc">Crispy pastry filled with spiced potato & peas. Served with green chutney.</div>
+        <div class="ff-price">₹ 20 / piece</div>
+      </div>
+    </div>
+
+    <div class="ff-card" onclick="showToast('Chole Bhature added! 🎉')">
+      <div class="ff-emoji">🍛</div>
+      <div class="ff-info">
+        <div class="ff-name">Chole Bhature</div>
+        <div class="ff-desc">Spicy chickpea curry with fluffy fried bread — a North Indian classic.</div>
+        <div class="ff-price">₹ 120 / plate</div>
+      </div>
+    </div>
+
+    <div class="ff-card" onclick="showToast('Pav Bhaji added! 🎉')">
+      <div class="ff-emoji">🫕</div>
+      <div class="ff-info">
+        <div class="ff-name">Pav Bhaji</div>
+        <div class="ff-desc">Buttered pav with mixed vegetable bhaji — topped with onion & lemon.</div>
+        <div class="ff-price">₹ 100 / plate</div>
+      </div>
+    </div>
+
+    <div class="ff-card" onclick="showToast('Paneer Tikka added! 🎉')">
+      <div class="ff-emoji">🍢</div>
+      <div class="ff-info">
+        <div class="ff-name">Paneer Tikka</div>
+        <div class="ff-desc">Tandoor-grilled cottage cheese with bell peppers and mint chutney.</div>
+        <div class="ff-price">₹ 160 / plate</div>
+      </div>
+    </div>
+
+    <div class="ff-card" onclick="showToast('Vada Pav added! 🎉')">
+      <div class="ff-emoji">🍔</div>
+      <div class="ff-info">
+        <div class="ff-name">Vada Pav</div>
+        <div class="ff-desc">Mumbai's favourite — spiced potato vada in a soft bun with dry chutney.</div>
+        <div class="ff-price">₹ 40 / piece</div>
+      </div>
+    </div>
+
+    <div class="ff-card" onclick="showToast('Dahi Puri added! 🎉')">
+      <div class="ff-emoji">🫙</div>
+      <div class="ff-info">
+        <div class="ff-name">Dahi Puri</div>
+        <div class="ff-desc">Crispy puris filled with yoghurt, tamarind chutney & spiced sprouts.</div>
+        <div class="ff-price">₹ 80 / plate</div>
+      </div>
+    </div>
+
+    <div class="ff-card" onclick="showToast('Masala Chai added! 🎉')">
+      <div class="ff-emoji">☕</div>
+      <div class="ff-info">
+        <div class="ff-name">Masala Chai</div>
+        <div class="ff-desc">Ginger, cardamom, clove chai — brewed strong with full-fat milk.</div>
+        <div class="ff-price">₹ 30 / cup</div>
+      </div>
+    </div>
+
+    <div class="ff-card" onclick="showToast('Lassi added! 🎉')">
+      <div class="ff-emoji">🥛</div>
+      <div class="ff-info">
+        <div class="ff-name">Sweet Lassi</div>
+        <div class="ff-desc">Thick churned curd with sugar, rose water & a pinch of cardamom.</div>
+        <div class="ff-price">₹ 60 / glass</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">🪷</div>
+  <div class="about-text">
+    <span class="section-eyebrow">Our Story</span>
+    <h2 class="section-title">Made with devotion,<br/>served with love</h2>
+    <p>Radhey Krishna Sweet Shop was founded in 1998 by Pandit Rameshwar Prasad ji with a simple belief — every sweet we make is first offered to Radhey Krishna, and then to our customers.</p>
+    <p>Over 25 years, our recipes have stayed unchanged. We still use the same copper kadhai, the same source of pure desi ghee, and the same family secret for our Motichoor Ladoo that our customers travel miles for.</p>
+    <div class="values">
+      <span class="value-chip">🧈 Pure Desi Ghee</span>
+      <span class="value-chip">🌿 No Preservatives</span>
+      <span class="value-chip">🐄 Fresh Daily</span>
+      <span class="value-chip">🛕 100% Veg</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-eyebrow">Visit Us</span>
+  <h2 class="section-title">Find Radhey Krishna</h2>
+  <p class="section-sub">Come in, taste, and take home something sweet.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Shop Details</h3>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div>
+          <div class="info-label">Address</div>
+          <div class="info-val">Near Hanuman Mandir, Main Bazar,<br/>Lal Chowk, Old City</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📞</span>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-val">+91 98765 43210</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🕐</span>
+        <div>
+          <div class="info-label">Hours</div>
+          <div class="info-val">Mon – Sat: 8:00 AM – 9:00 PM<br/>Sunday: 9:00 AM – 8:00 PM</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📦</span>
+        <div>
+          <div class="info-label">Bulk Orders</div>
+          <div class="info-val">Minimum 2 kg · 2 days advance notice</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleForm(event)">
+      <input type="text" placeholder="Your Name" required/>
+      <input type="tel" placeholder="Mobile Number" required/>
+      <input type="text" placeholder="What are you ordering? (e.g. Ladoo 2kg)"/>
+      <textarea placeholder="Any special request or message..."></textarea>
+      <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🪷 Radhey <span>Krishna</span></div>
+  <p>© 2024 Radhey Krishna Sweets & Fast Food · Pure Vegetarian · Made with ❤️</p>
+  <div class="footer-social">
+    <button class="social-btn" onclick="showToast('Follow us on Facebook!')">f</button>
+    <button class="social-btn" onclick="showToast('Follow us on Instagram!')">ig</button>
+    <button class="social-btn" onclick="showToast('Chat on WhatsApp!')">wa</button>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Tab filter
+  function filterCards(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) card.classList.remove('hidden');
+      else card.classList.add('hidden');
+    });
+  }
+
+  // Toast
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  // Form
+  function handleForm(e) {
+    e.preventDefault();
+    showToast('✅ Enquiry sent! We will call you soon.');
+    e.target.reset();
+  }
+
+  // Scroll reveal (lightweight)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.style.opacity = '1';
+        en.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .ff-card, .value-chip').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
